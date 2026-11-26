@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>The Little Archive</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500&display=swap');
+
+:root{--bg:#e8ddcf;--paper:#f7f0e6;--paper2:#efe3d3;--brown:#5d4432;--dark:#34251b;--muted:#927b65;--line:#cbb7a0;--accent:#a78360}
+
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font-family:'DM Sans',sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}
+
+#gate{min-height:100vh;display:grid;place-items:center;padding:25px;background:radial-gradient(ellipse,#f4eadc,#dfcdb8)}.gate-card{width:min(440px,100%);text-align:center}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400}.gate-card h1{font-size:clamp(38px,8vw,52px);margin:14px 0 8px}.gate-card .sub{color:var(--muted);font-size:13px;margin-bottom:32px}.envelope{height:160px;width:240px;margin:0 auto 28px;position:relative;background:#bd9d7c;box-shadow:0 16px 35px #54391f22;cursor:pointer;transition:.35s}.envelope:before{content:'';position:absolute;inset:0;background:#d3b698;clip-path:polygon(0 0,100% 0,50% 62%);z-index:2}.envelope:after{content:'';position:absolute;inset:0;background:#b08d6b;clip-path:polygon(0 100%,50% 52%,100% 100%);z-index:3}.seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:4;width:43px;height:43px;border-radius:50%;background:#76543b;color:#f2dfc7;display:grid;place-items:center;font-family:serif;font-size:20px}.envelope:hover{transform:translateY(-5px)}.envelope.open{animation:envelopeOut .65s forwards}@keyframes envelopeOut{50%{transform:translateY(-12px) scale(1.05)}to{transform:translateY(-28px) scale(.65);opacity:0}}
+
+.row{display:flex;gap:8px}.row input{flex:1;min-width:0}.input,textarea{width:100%;background:#fbf6ee;border:1px solid var(--line);padding:13px 14px;color:var(--brown);outline:none}.input:focus,textarea:focus{border-color:var(--accent)}.btn{border:1px solid var(--brown);background:var(--brown);color:var(--paper);padding:12px 18px;letter-spacing:1px;font-size:11px;text-transform:uppercase}.btn.secondary{background:transparent;color:var(--brown)}.btn.small{padding:8px 12px}.error{min-height:20px;margin-top:10px;color:#994f3c;font-size:12px}.hint{font-size:10px;letter-spacing:1px;color:var(--muted);margin-top:18px}
+
+#app{display:none;min-height:100vh;padding:24px 6%}.topbar{max-width:1160px;margin:auto;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:14px 0;color:var(--muted);font-size:10px;letter-spacing:2px}.topbar button{border:0;background:none;color:var(--muted);font-size:10px;letter-spacing:1px}.hero{text-align:center;padding:70px 10px 55px}.hero h1{font-size:clamp(48px,8vw,84px);line-height:.95;margin:12px 0}.hero h1 em{font-style:italic}.hero p{max-width:500px;margin:20px auto;color:var(--muted);font-size:13px;line-height:1.8}.tabs{display:flex;justify-content:center;gap:10px;margin:0 auto 55px}.tab{padding:12px 20px;border:1px solid var(--line);background:transparent;color:var(--brown);letter-spacing:1px;font-size:11px;text-transform:uppercase}.tab.active{background:var(--brown);color:var(--paper)}.section{max-width:1100px;margin:0 auto 70px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:25px}.section-head h2{font-size:34px;margin:0}.section-head .count{font-size:10px;letter-spacing:2px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.letter-card{background:var(--paper);border:1px solid #d8c7b4;padding:25px;min-height:205px;position:relative;transition:.2s;cursor:pointer}.letter-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px #60432212}.letter-card .meta{font-size:10px;letter-spacing:1px;color:var(--muted)}.letter-card h3{font-size:28px;margin:22px 0 10px}.letter-card p{font-size:12px;color:var(--muted);line-height:1.6}.card-actions{display:flex;gap:8px;margin-top:15px}.text-btn{border:0;background:none;color:var(--brown);font-size:10px;letter-spacing:1px;padding:4px 0}.empty{padding:42px 20px;text-align:center;color:var(--muted);background:#f2e7d9;border:1px dashed var(--line);line-height:1.8}.photos-grid{columns:3;column-gap:20px}.photo-card{break-inside:avoid;background:var(--paper);padding:11px 11px 18px;margin-bottom:20px;border:1px solid #d7c4ae;box-shadow:0 5px 12px #5d402012;transform:rotate(-.6deg)}.photo-card:nth-child(odd){transform:rotate(1deg)}.photo-card img{width:100%;display:block;object-fit:cover;max-height:420px}.photo-card .caption{font-family:'Cormorant Garamond',serif;font-style:italic;text-align:center;font-size:20px;padding:12px 6px 2px}.photo-card .photo-actions{display:flex;justify-content:center;margin-top:10px}.footer{text-align:center;border-top:1px solid var(--line);padding:30px;color:var(--muted);font-size:10px;letter-spacing:2px}
+
+.modal{position:fixed;inset:0;background:#2e2119c9;display:none;z-index:10;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modal-box{background:var(--paper);width:min(700px,100%);max-height:90vh;overflow:auto;padding:36px;position:relative}.modal-box h2{font-size:40px;margin:14px 0}.close{position:absolute;right:15px;top:12px;background:none;border:0;color:var(--muted);font-size:26px}.field{margin:15px 0}.field label{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:7px;text-transform:uppercase}.field textarea{min-height:250px;resize:vertical;line-height:1.8;font-family:'Cormorant Garamond',serif;font-size:19px}.field textarea.short{min-height:90px;font-size:15px;font-family:'DM Sans',sans-serif}.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.read-body{white-space:pre-wrap;line-height:1.9;font-family:'Cormorant Garamond',serif;font-size:21px;color:#513b2a}.read-sign{font-family:'Cormorant Garamond',serif;font-style:italic;text-align:right;font-size:24px;margin-top:25px}.photo-preview{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.photo-preview img{width:90px;height:90px;object-fit:cover;border:4px solid var(--paper2)}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--brown);color:var(--paper);padding:12px 18px;font-size:12px;display:none;z-index:30}.toast.show{display:block}
+
+@media(max-width:760px){#app{padding:18px 5%}.grid{grid-template-columns:1fr}.photos-grid{columns:2}.hero{padding:55px 5px 40px}.section-head h2{font-size:28px}.modal-box{padding:28px 20px}.modal-box h2{font-size:34px}}@media(max-width:450px){.photos-grid{columns:1}.tabs{gap:5px}.tab{padding:10px 12px;font-size:10px}}
+
+</style></head><body>
+
+<div id="gate"><div class="gate-card"><div class="eyebrow">a little something, kept safe</div><h1>You've got a letter.</h1><div class="sub">Some things are meant to be kept.</div><div class="envelope" id="envelope" onclick="document.getElementById('code').focus()"><div class="seal">✦</div></div><div class="row"><input class="input" type="password" id="code" placeholder="Enter the secret code"><button class="btn" onclick="unlock()">Open</button></div><div class="error" id="error"></div><div class="hint">A LITTLE ARCHIVE OF WORDS & MEMORIES</div></div></div>
+
+<div id="app"><div class="topbar"><span>THE LITTLE ARCHIVE</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button onclick="exportArchive()">EXPORT</button><button onclick="document.getElementById('archiveImportInput').click()">IMPORT</button><input id="archiveImportInput" type="file" accept=".json,application/json" hidden onchange="importArchiveFile(event)"><button onclick="lockAgain()">LOCK ARCHIVE ↗</button></div></div><header class="hero"><div class="eyebrow">your own little corner</div><h1>Little things,<br><em>kept forever.</em></h1><p>A place for words you want to keep, and photographs you never want to forget.</p></header><nav class="tabs"><button class="tab active" id="tabLetters" onclick="switchTab('letters')">Letters</button><button class="tab" id="tabPhotos" onclick="switchTab('photos')">Photographs</button></nav>
+
+<section class="section" id="lettersSection"><div class="section-head"><h2>Letters</h2><span class="count" id="letterCount">YOUR WORDS</span><button class="btn" onclick="newLetter()">+ Write a letter</button></div><div class="grid" id="lettersGrid"></div></section>
+
+<section class="section" id="photosSection" style="display:none"><div class="section-head"><h2>Photographs</h2><span class="count" id="photoCount">YOUR MEMORIES</span><button class="btn" onclick="addPhotos()">+ Add photos</button></div><input id="photoInput" type="file" accept="image/*" multiple hidden><div id="photosGrid" class="photos-grid"></div></section><footer class="footer">MADE OF MEMORIES & LITTLE THINGS</footer></div>
+
+<!-- Editor modal -->
+
+<div class="modal" id="editorModal"><div class="modal-box"><button class="close" onclick="closeEditor()">×</button><div class="eyebrow">a page of your own</div><h2 id="editorHeading">Write a letter</h2><div class="field"><label>Title</label><input class="input" id="letterTitle" placeholder="A letter for..." maxlength="100"></div><div class="field"><label>Date</label><input class="input" id="letterDate" type="date"></div><div class="field"><label>Your letter</label><textarea id="letterBody" placeholder="Write whatever you want to remember..."></textarea></div><div class="field"><label>Signature (optional)</label><input class="input" id="letterSignature" placeholder="With love..." maxlength="100"></div><div class="modal-actions"><button class="btn" onclick="saveLetter()">Save letter</button><button class="btn secondary" onclick="saveDraft()">Save draft</button></div></div></div>
+
+<!-- Read modal -->
+
+<div class="modal" id="readModal"><div class="modal-box"><button class="close" onclick="closeRead()">×</button><div class="eyebrow" id="readDate"></div><h2 id="readTitle"></h2><div class="read-body" id="readBody"></div><div class="read-sign" id="readSign"></div><div class="modal-actions"><button class="btn secondary" id="readEdit" onclick="editCurrent()">Edit</button></div></div></div>
+
+<!-- Photo caption modal -->
+
+<div class="modal" id="captionModal"><div class="modal-box"><button class="close" onclick="closeCaption()">×</button><div class="eyebrow">a photograph to keep</div><h2>Add a caption</h2><div class="photo-preview" id="previewImages"></div><div class="field"><label>Caption</label><textarea class="short" id="photoCaption" placeholder="A little note about this memory..."></textarea></div><div class="modal-actions"><button class="btn" onclick="savePhotos()">Save photos</button><button class="btn secondary" onclick="closeCaption()">Cancel</button></div></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// Change your access code here. This is a casual lock, not strong security.
+
+const SECRET_CODE='18022011';
+
+const DB_NAME='LittleArchiveDB', DB_VERSION=1;
+
+let db, editingId=null, readingId=null, pendingPhotos=[], activeTab='letters';
+
+const draftKey='littleArchiveDraft';
+
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('items'))d.createObjectStore('items',{keyPath:'id'});};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
+
+function allItems(){return new Promise((resolve,reject)=>{const r=db.transaction('items','readonly').objectStore('items').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+
+function putItem(item){return new Promise((resolve,reject)=>{const r=db.transaction('items','readwrite').objectStore('items').put(item);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
+
+function deleteItem(id){return new Promise((resolve,reject)=>{const r=db.transaction('items','readwrite').objectStore('items').delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+
+function unlock(){if(document.getElementById('code').value.trim().toLowerCase()===SECRET_CODE.toLowerCase()){document.getElementById('error').textContent='';document.getElementById('envelope').classList.add('open');setTimeout(async()=>{document.getElementById('gate').style.display='none';document.getElementById('app').style.display='block';await openDB();renderAll();},500)}else document.getElementById('error').textContent='Not quite the code. Try again.'}
+
+document.getElementById('code').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+
+function lockAgain(){document.getElementById('app').style.display='none';document.getElementById('gate').style.display='grid';document.getElementById('code').value='';document.getElementById('envelope').classList.remove('open')}
+
+function switchTab(tab){activeTab=tab;document.getElementById('lettersSection').style.display=tab==='letters'?'block':'none';document.getElementById('photosSection').style.display=tab==='photos'?'block':'none';document.getElementById('tabLetters').classList.toggle('active',tab==='letters');document.getElementById('tabPhotos').classList.toggle('active',tab==='photos')}
+
+async function renderAll(){const items=await allItems();renderLetters(items.filter(x=>x.type==='letter'));renderPhotos(items.filter(x=>x.type==='photo'))}
+
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function renderLetters(items){items.sort((a,b)=>(b.updated||b.created)-(a.updated||a.created));document.getElementById('letterCount').textContent=`${items.length} SAVED`;const grid=document.getElementById('lettersGrid');if(!items.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">Your letters will live here.<br>Start with the first one whenever you feel like it. ♡</div>';return}grid.innerHTML=items.map(x=>`<article class="letter-card" onclick="readLetter('${x.id}')"><div class="meta">${esc(x.date||'UNDATED')} · ${x.draft?'DRAFT':'LETTER'}</div><h3>${esc(x.title||'Untitled letter')}</h3><p>${esc((x.body||'').slice(0,100))}${(x.body||'').length>100?'…':''}</p><div class="card-actions" onclick="event.stopPropagation()"><button class="text-btn" onclick="editLetter('${x.id}')">EDIT</button><button class="text-btn" onclick="removeLetter('${x.id}')">DELETE</button></div></article>`).join('')}
+
+function renderPhotos(items){items.sort((a,b)=>b.created-a.created);document.getElementById('photoCount').textContent=`${items.length} PHOTOS`;const grid=document.getElementById('photosGrid');if(!items.length){grid.innerHTML='<div class="empty" style="column-span:all">Your photo memories will appear here.<br>Upload your own photographs to start your scrapbook. ♡</div>';return}grid.innerHTML=items.map(x=>`<article class="photo-card"><img src="${URL.createObjectURL(x.blob)}" alt="Your uploaded memory"><div class="caption">${esc(x.caption||'A memory')}</div><div class="photo-actions"><button class="text-btn" onclick="deletePhoto('${x.id}')">REMOVE PHOTO</button></div></article>`).join('')}
+
+function newLetter(){editingId=null;const draft=JSON.parse(localStorage.getItem(draftKey)||'{}');document.getElementById('editorHeading').textContent='Write a letter';document.getElementById('letterTitle').value=draft.title||'';document.getElementById('letterDate').value=draft.date||new Date().toISOString().slice(0,10);document.getElementById('letterBody').value=draft.body||'';document.getElementById('letterSignature').value=draft.signature||'';showModal('editorModal')}
+
+function editLetter(id){allItems().then(items=>{const x=items.find(a=>a.id===id);if(!x)return;editingId=id;document.getElementById('editorHeading').textContent=x.draft?'Edit draft':'Edit letter';document.getElementById('letterTitle').value=x.title||'';document.getElementById('letterDate').value=x.date||'';document.getElementById('letterBody').value=x.body||'';document.getElementById('letterSignature').value=x.signature||'';showModal('editorModal')})}
+
+function editorData(draft=false){return {id:editingId||uid(),type:'letter',title:document.getElementById('letterTitle').value.trim(),date:document.getElementById('letterDate').value,body:document.getElementById('letterBody').value,signature:document.getElementById('letterSignature').value.trim(),draft,created:Date.now(),updated:Date.now()}}
+
+async function saveLetter(){const item=editorData(false);if(!item.title&&!item.body){toast('Write something first, even a little.');return}if(editingId){const old=(await allItems()).find(x=>x.id===editingId);if(old)item.created=old.created}await putItem(item);localStorage.removeItem(draftKey);closeEditor();renderAll();toast('Letter saved ♡')}
+
+function saveDraft(){const data={title:document.getElementById('letterTitle').value,date:document.getElementById('letterDate').value,body:document.getElementById('letterBody').value,signature:document.getElementById('letterSignature').value};localStorage.setItem(draftKey,JSON.stringify(data));toast('Draft saved in this browser ♡')}
+
+// Autosave a working draft in browser storage as you type.
+
+['letterTitle','letterDate','letterBody','letterSignature'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{const data={title:document.getElementById('letterTitle').value,date:document.getElementById('letterDate').value,body:document.getElementById('letterBody').value,signature:document.getElementById('letterSignature').value};localStorage.setItem(draftKey,JSON.stringify(data))}));
+
+async function readLetter(id){const items=await allItems();const x=items.find(a=>a.id===id);if(!x)return;readingId=id;document.getElementById('readDate').textContent=x.date||'A LETTER';document.getElementById('readTitle').textContent=x.title||'Untitled letter';document.getElementById('readBody').textContent=x.body||'';document.getElementById('readSign').textContent=x.signature||'';showModal('readModal')}
+
+function editCurrent(){closeRead();editLetter(readingId)}async function removeLetter(id){if(confirm('Delete this letter permanently?')){await deleteItem(id);renderAll();toast('Letter deleted')}}
+
+function addPhotos(){document.getElementById('photoInput').click()}document.getElementById('photoInput').addEventListener('change',e=>{pendingPhotos=[...e.target.files];if(!pendingPhotos.length)return;document.getElementById('previewImages').innerHTML=pendingPhotos.map(f=>`<img src="${URL.createObjectURL(f)}" alt="preview">`).join('');document.getElementById('photoCaption').value='';showModal('captionModal');e.target.value=''});
+
+async function savePhotos(){const caption=document.getElementById('photoCaption').value.trim();for(const file of pendingPhotos){await putItem({id:uid(),type:'photo',blob:file,caption,created:Date.now()})}pendingPhotos=[];closeCaption();renderAll();toast('Photos saved to your scrapbook ♡')}
+
+async function deletePhoto(id){if(confirm('Remove this photo from your scrapbook?')){await deleteItem(id);renderAll();toast('Photo removed')}}
+
+function showModal(id){document.getElementById(id).classList.add('show')}function hideModal(id){document.getElementById(id).classList.remove('show')}function closeEditor(){hideModal('editorModal')}function closeRead(){hideModal('readModal')}function closeCaption(){hideModal('captionModal')}
+
+['editorModal','readModal','captionModal'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{if(e.target.id===id)hideModal(id)}));document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.show').forEach(x=>x.classList.remove('show'))});let toastTimer;function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
+
+
+async function exportArchive(){
+  try{
+    const items=await allItems(), serial=[];
+    for(const item of items){
+      const c={...item};
+      if(c.type==='photo'&&c.blob){
+        c.blobData=await new Promise((resolve,reject)=>{
+          const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=()=>reject(fr.error);fr.readAsDataURL(c.blob);
+        }); delete c.blob;
+      }
+      serial.push(c);
+    }
+    const backup={format:'LittleArchiveBackup',version:1,items:serial};
+    const blob=new Blob([JSON.stringify(backup)],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='little-archive-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+    toast('Backup downloaded ♡');
+  }catch(e){console.error(e);toast('Backup failed.')}
+}
+async function importArchiveFile(event){
+  const file=event.target.files?.[0];event.target.value='';if(!file)return;
+  if(!confirm('Import this backup? Existing items will remain, and imported ones will be added.'))return;
+  try{
+    const backup=JSON.parse(await file.text());
+    if(backup.format!=='LittleArchiveBackup'||!Array.isArray(backup.items))throw Error('Invalid backup');
+    for(const item of backup.items){
+      const copy={...item,id:uid()};
+      if(copy.type==='photo'&&copy.blobData){copy.blob=await (await fetch(copy.blobData)).blob();delete copy.blobData;}
+      await putItem(copy);
+    }
+    await renderAll();toast('Archive imported ♡');
+  }catch(e){console.error(e);alert('That file is not a valid Little Archive backup.')}
+}
+</script></body></html>
+
